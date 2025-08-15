@@ -1,0 +1,346 @@
+/* Basic Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 1.2vw;
+}
+
+/* --- Main Header Section --- */
+.header {
+    background-color: #131921;
+    color: white;
+}
+
+/* --- Top Header Section --- */
+.header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1vw 2vw;
+}
+
+/* Left Section */
+.header__left {
+    display: flex;
+    align-items: center;
+}
+
+.header__logo {
+    width: 8vw;
+    min-width: 70px;
+    margin-right: 1.5vw;
+    cursor: pointer;
+}
+
+.header__location {
+    display: flex;
+    align-items: center;
+    font-size: 1vw;
+}
+
+.header__location i {
+    margin-right: 0.5vw;
+}
+
+/* Middle Search Section */
+.header__search {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    margin: 0 1vw;
+    white-space: nowrap;
+}
+
+.header__searchInput {
+    width: 100%;
+    padding: 0.8vw 1vw;
+    border: none;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    outline: none;
+    font-size: 1.2vw;
+    min-font-size: 10px;
+}
+
+.header__searchButton {
+    background-color: #febd69;
+    border: none;
+    padding: 0.8vw 1.2vw;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2vw;
+}
+
+.header__searchButton i {
+    color: #131921;
+}
+
+/* Right Navigation Section */
+.header__right {
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+    white-space: nowrap;
+}
+
+.header__navItem {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9vw;
+    cursor: pointer;
+}
+
+.header__navItem span:first-child {
+    font-size: 0.7vw;
+}
+
+.header__cart {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 0.5vw;
+    font-size: 1.2vw;
+    font-weight: bold;
+}
+
+.header__cart i {
+    font-size: 1.5vw;
+}
+
+/* --- Bottom Header Section --- */
+.header__bottom {
+    background-color: #232f3e;
+    display: flex;
+    align-items: center;
+    padding: 0.8vw 2vw;
+}
+
+.header__bottomLeft {
+    display: flex;
+    align-items: center;
+    margin-right: 1.5vw;
+}
+
+.header__bottomLeft .header__navItem {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5vw;
+    font-size: 1.2vw;
+}
+
+.header__bottomRight {
+    display: flex;
+    gap: 1.5vw;
+    white-space: nowrap;
+}
+
+.header__bottomRight a {
+    color: white;
+    text-decoration: none;
+    font-size: 1vw;
+}
+
+
+/* --- Media Queries (for very small screens, where vw units alone are not enough) --- */
+@media (max-width: 480px) {
+    .header__location span,
+    .header__bottomLeft span {
+        display: none;
+    }
+    
+    .header__bottomRight a {
+        font-size: 1.8vw;
+    }
+    
+    .header__searchInput {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+    
+    .header__searchButton {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+}
+
+/* --- Sub-Navigation Bar --- */
+.sub-nav {
+    background-color: white;
+    padding: 0.8vw 1.5vw;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sub-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.sub-nav__links {
+    display: flex;
+    white-space: nowrap;
+}
+
+.sub-nav__link {
+    color: black;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0.5vw 1vw;
+    flex-shrink: 0;
+}
+
+/* --- Media Queries --- */
+@media (max-width: 1024px) {
+    .sub-nav__link {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sub-nav__link {
+        font-size: 10px;
+    }
+}
+
+/* --- Main Content and Headings --- */
+.main-content {
+    padding: 20px;
+}
+
+.main-content__heading {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.main-content__subheading {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0f1111;
+    text-align: left;
+}
+
+/* --- Cards Section --- */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    flex: 0 0 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.card__image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.card__text {
+    font-size: 12px;
+    color: #0f1111;
+    margin-top: 5px;
+}
+
+/* --- Responsive Media Query --- */
+@media (max-width: 768px) {
+    .card-container {
+        overflow-x: auto;
+        white-space: nowrap;
+        justify-content: flex-start;
+    }
+
+    .card {
+        flex: 0 0 130px;
+        margin-right: 10px;
+    }
+    
+    .card-container::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* --- Horizontal Scroll Menu --- */
+.horizontal-menu-container {
+    position: relative;
+    padding: 10px 0;
+    background-color: #f0f0f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.horizontal-menu {
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0 40px; /* Arrows ke liye space */
+}
+
+.horizontal-menu::-webkit-scrollbar {
+    display: none;
+}
+
+.menu-links {
+    display: flex;
+    gap: 20px;
+    padding: 5px 0;
+}
+
+.menu-link {
+    color: #0f1111;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background-color: #e3e3e3;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.menu-link:hover {
+    background-color: #d5d5d5;
+}
+
+.arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 18px;
+    color: #0f1111;
+}
+
+.left-arrow {
+    left: 10px;
+}
+
+.right-arrow {
+    right: 10px;
+}

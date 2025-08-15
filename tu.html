@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Header Clone</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Basic Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 1.2vw;
+        }
+
+        /* --- Main Header Section --- */
+        .header {
+            background-color: #131921;
+            color: white;
+        }
+
+        /* --- Top Header Section --- */
+        .header__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1vw 2vw;
+        }
+
+        /* Left Section */
+        .header__left {
+            display: flex;
+            align-items: center;
+        }
+
+        .header__logo {
+            width: 8vw;
+            min-width: 70px;
+            margin-right: 1.5vw;
+            cursor: pointer;
+        }
+
+        .header__location {
+            display: flex;
+            align-items: center;
+            font-size: 1vw;
+        }
+
+        .header__location i {
+            margin-right: 0.5vw;
+        }
+
+        /* Middle Search Section */
+        .header__search {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            margin: 0 1vw;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .header__searchInput {
+            flex-grow: 1;
+            border: none;
+            padding: 0.8vw 1vw;
+            font-size: 1vw;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .header__searchButton {
+            background-color: #febd69;
+            color: #131921;
+            border: none;
+            padding: 0.8vw 1.2vw;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Right Section */
+        .header__right {
+            display: flex;
+            align-items: center;
+        }
+
+        .header__navItem {
+            display: flex;
+            flex-direction: column;
+            margin-left: 1.5vw;
+            font-size: 1vw;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        /* Cart Section */
+        .header__cart {
+            display: flex;
+            align-items: center;
+            margin-left: 1.5vw;
+            font-size: 1vw;
+        }
+
+        .header__cart span {
+            margin-left: 0.5vw;
+        }
+        
+        /* --- Sub-Navigation Section --- */
+        .sub-nav {
+            background-color: #232f3e;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5vw 2vw;
+            align-items: center;
+        }
+
+        .sub-nav__menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5vw;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .sub-nav__link {
+            text-decoration: none;
+            color: white;
+            font-size: 1.1vw;
+            flex-shrink: 0;
+        }
+
+        /* --- Media Queries --- */
+        @media (max-width: 1024px) {
+            .sub-nav__link {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sub-nav__link {
+                font-size: 10px;
+            }
+        }
+
+        /* --- Main Content and Headings --- */
+        .main-content {
+            padding: 20px;
+        }
+
+        .main-content__heading {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 5px;
+            text-align: left;
+        }
+
+        .main-content__subheading {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0f1111;
+            text-align: left;
+        }
+
+        /* --- Cards Section --- */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 10px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            flex: 0 0 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card__image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .card__text {
+            font-size: 12px;
+            color: #0f1111;
+            margin-top: 5px;
+        }
+
+        /* --- Responsive Media Query for cards --- */
+        @media (max-width: 768px) {
+            .card-container {
+                overflow-x: auto;
+                white-space: nowrap;
+                justify-content: flex-start;
+            }
+
+            .card {
+                flex: 0 0 130px;
+                margin-right: 10px;
+            }
+            
+            .card-container::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        /* --- Custom styles for new navigation menu --- */
+        /* Scrollbar को छिपाने के लिए */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* Internet Explorer 10+ */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .scroll-button {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        /* Default styling for menu items */
+        .nav-item {
+            font-size: 0.875rem; /* text-sm */
+            padding: 0.5rem 0.75rem; /* p-2 px-3 */
+        }
+        /* Small screens (max-width: 640px) पर font size और padding को adjust करें */
+        @media (max-width: 640px) {
+            .nav-item {
+                font-size: 0.75rem; /* text-xs */
+                padding: 0.25rem 0.35rem; /* Reduced horizontal padding for more items */
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    
+    <header class="header">
+        <div class="header__top">
+            <div class="header__left">
+                <img src="https://www.amazon.in/static/img/amazon-logo.png" alt="Amazon Logo" class="header__logo">
+                <div class="header__location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Deliver to Ashish</span>
+                </div>
+            </div>
+
+            <div class="header__search">
+                <input type="text" placeholder="Search Amazon.in" class="header__searchInput">
+                <button class="header__searchButton">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="header__right">
+                <div class="header__navItem">
+                    <span>Hello, Ashish</span>
+                    <span>Account & Lists <i class="fa-solid fa-caret-down"></i></span>
+                </div>
+                <div class="header__navItem">
+                    <span>Returns</span>
+                    <span>& Orders</span>
+                </div>
+                <div class="header__cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Cart</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sub-nav">
+            <div class="sub-nav__menu">
+                <a href="#" class="sub-nav__link">All</a>
+                <a href="#" class="sub-nav__link">Today's Deals</a>
+                <a href="#" class="sub-nav__link">Mobiles</a>
+                <a href="#" class="sub-nav__link">Prime Customer Service</a>
+                <a href="#" class="sub-nav__link">Fashion</a>
+                <a href="#" class="sub-nav__link">New Releases</a>
+                <a href="#" class="sub-nav__link">Home & Kitchen</a>
+                <a href="#" class="sub-nav__link">Amazon Pay</a>
+                <a href="#" class="sub-nav__link">Computers</a>
+                <a href="#" class="sub-nav__link">Books</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h2 class="main-content__heading">Today's Deals</h2>
+        <h3 class="main-content__subheading">Trending this season</h3>
+
+        <div class="card-container mb-4">
+            <div class="card">
+                <img src="https://m.media-amazon.com/images/I/41-lM43hO-L._AC_SY200_.jpg" alt="Independence Store" class="card__image">
+                <div class="card__content">
+                    <p class="card__text">Independence Store</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://m.media-amazon.com/images/I/41-lM43hO-L._AC_SY200_.jpg" alt="Rakshabandhan Store" class="card__image">
+                <div class="card__content">
+                    <p class="card__text">Rakshabandhan Store</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center bg-white text-gray-900 p-2 border-b border-gray-300">
+            <!-- Left Arrow Button -->
+            <button id="scroll-left-btn" class="scroll-button p-2 mx-2 rounded-full hover:bg-gray-200 focus:outline-none transition-all duration-300">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+    
+            <!-- Scrollable Menu -->
+            <div id="nav-items-container" class="flex-grow flex overflow-x-auto hide-scrollbar whitespace-nowrap scroll-smooth">
+                <!-- Menu items -->
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Trending</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Coupons</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Lightning Deals</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Mobiles</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Electronics</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Books</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Fashion</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Home & Kitchen</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Furniture</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Groceries & More</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Toys & Games</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Health & Beauty</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Sports & Fitness</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Automotive</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Baby Products</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Garden & Outdoor</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Pet Supplies</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Movies & TV</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Music</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Software</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Home Improvement</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Industrial & Scientific</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Handmade</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Kindle eBooks</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Jewelry</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Tools & Home Improvement</a>
+                <a href="#" class="nav-item mx-1 rounded-md font-bold border border-gray-300 hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">Video Games</a>
+            </div>
+    
+            <!-- Right Arrow Button -->
+            <button id="scroll-right-btn" class="scroll-button p-2 mx-2 rounded-full hover:bg-gray-200 focus:outline-none transition-all duration-300">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Start of new section: Sidebar and Product Grid -->
+        <div class="main-products flex flex-col lg:flex-row mt-6 p-4 bg-gray-100">
+            <!-- Sidebar (Left Column) -->
+            <div class="sidebar lg:w-1/4 lg:p-4 mb-6 lg:mb-0 bg-white rounded-lg shadow-md">
+                
+                <!-- Department Section -->
+                <div class="border-b pb-4 mb-4">
+                    <h4 class="font-bold text-lg mb-2">Department</h4>
+                    <ul class="text-sm text-gray-700">
+                        <li class="my-1"><a href="#" class="hover:text-blue-600">All Departments</a></li>
+                        <li class="my-1"><a href="#" class="hover:text-blue-600">Amazon Devices & Accessories</a></li>
+                        <li class="my-1"><a href="#" class="hover:text-blue-600">Baby</a></li>
+                        <li class="my-1"><a href="#" class="hover:text-blue-600">Bags, Wallets and Luggage</a></li>
+                        <li class="my-1"><a href="#" class="hover:text-blue-600">Beauty</a></li>
+                    </ul>
+                    <a href="#" class="text-sm text-blue-600 hover:underline mt-2 inline-block">See more</a>
+                </div>
+
+                <!-- Brands Section -->
+                <div class="border-b pb-4 mb-4">
+                    <h4 class="font-bold text-lg mb-2">Brands</h4>
+                    <div class="text-sm space-y-2 text-gray-700">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="brand-redmi" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                            <label for="brand-redmi" class="ml-2">Redmi</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="brand-iqoo" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                            <label for="brand-iqoo" class="ml-2">iQOO</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="brand-samsung" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                            <label for="brand-samsung" class="ml-2">Samsung</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="brand-oneplus" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                            <label for="brand-oneplus" class="ml-2">OnePlus</label>
+                        </div>
+                    </div>
+                    <a href="#" class="text-sm text-blue-600 hover:underline mt-2 inline-block">See more</a>
+                </div>
+
+                <!-- Customer Reviews Section -->
+                <div class="border-b pb-4 mb-4">
+                    <h4 class="font-bold text-lg mb-2">Customer Reviews</h4>
+                    <div class="text-sm space-y-2">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-gray-300"></i>
+                            <span class="ml-2 text-gray-700">& and up</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-gray-300"></i>
+                            <i class="fa-regular fa-star text-gray-300"></i>
+                            <span class="ml-2 text-gray-700">& and up</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <i class="fa-regular fa-star text-gray-300"></i>
+                            <i class="fa-regular fa-star text-gray-300"></i>
+                            <i class="fa-regular fa-star text-gray-300"></i>
+                            <span class="ml-2 text-gray-700">& and up</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Section -->
+                <div class="border-b pb-4 mb-4">
+                    <h4 class="font-bold text-lg mb-2">Price</h4>
+                    <div class="text-sm text-gray-700">
+                        <a href="#" class="hover:text-blue-600 block">₹0 - ₹4,50,000</a>
+                    </div>
+                    <!-- This can be a more advanced slider, but for simplicity, we'll use a link -->
+                </div>
+
+                <!-- Discount Section -->
+                <div>
+                    <h4 class="font-bold text-lg mb-2">Discount</h4>
+                    <div class="text-sm space-y-2 text-gray-700">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="discount-0-100" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                            <label for="discount-0-100" class="ml-2">0% - 100%</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid (Right Column) -->
+            <div class="products-grid lg:w-3/4 lg:pl-6">
+                <!-- Product grid container with responsive columns -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    
+                    <!-- Product Card 1 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">27% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71u9sW1b3yL._AC_UY218_.jpg" alt="Redmi A4 5G" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">Redmi A4 5G (Sparkle Purple, 4GB RAM, 64GB Storage)</h5>
+                            <p class="text-xs text-gray-600">+1 colour/patterns</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">13% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71vU3o5B0WL._AC_UY218_.jpg" alt="iQOO Neo 10" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">iQOO Neo 10 (Titanium Chrome, 8GB RAM, 256GB Storage)</h5>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">14% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71xY9W120EL._AC_UY218_.jpg" alt="iQOO Z10 5G" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">iQOO Z10 5G (Glacier Silver, 8GB RAM, 128GB Storage)</h5>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">23% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71o0qM2D1AL._AC_UY218_.jpg" alt="iQOO Z10x 5G" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">iQOO Z10x 5G (Ultramarine, 8GB RAM, 128GB Storage)</h5>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 5 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">16% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71s1jGfP9LL._AC_UY218_.jpg" alt="iQOO Z10R 5G" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">iQOO Z10R 5G (Aquamarine, 8GB RAM, 256GB Storage)</h5>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 6 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">41% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71C7a+n14fL._AC_UY218_.jpg" alt="Samsung Galaxy A55 5G" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">Samsung Galaxy A55 5G (Awesome Navy, 8GB RAM)</h5>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 7 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">20% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71gG1S1e57L._AC_UY218_.jpg" alt="OnePlus Nord CE4" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">OnePlus Nord CE4 (Celadon Marble, 8GB RAM, 128GB Storage)</h5>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 8 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">10% off</span>
+                            <img src="https://m.media-amazon.com/images/I/714f3iO9lUL._AC_UY218_.jpg" alt="Samsung Galaxy M55" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">Samsung Galaxy M55 5G (Denim Black, 8GB RAM, 128GB Storage)</h5>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 9 -->
+                    <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                        <div class="relative">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">18% off</span>
+                            <img src="https://m.media-amazon.com/images/I/71u-sE55FML._AC_UY218_.jpg" alt="Redmi 13C" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="mt-4 flex-grow">
+                            <p class="text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                            <h5 class="text-sm font-semibold text-gray-800">Redmi 13C (Stardust Black, 6GB RAM, 128GB Storage)</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // JavaScript logic for scrolling
+        document.addEventListener('DOMContentLoaded', () => {
+            // आवश्यक elements चुनें
+            const scrollContainer = document.getElementById('nav-items-container');
+            const scrollLeftBtn = document.getElementById('scroll-left-btn');
+            const scrollRightBtn = document.getElementById('scroll-right-btn');
+            
+            // स्क्रॉल की मात्रा को स्क्रीन के हिसाब से adjust करें
+            const getScrollAmount = () => {
+                // छोटे स्क्रीन पर कम स्क्रॉल करें
+                if (window.innerWidth <= 640) {
+                    return 100;
+                }
+                return 150;
+            };
+
+            // Scroll button visibility को update करने का function
+            const updateButtonVisibility = () => {
+                // जब scroll position 0 हो, तो left button को छुपा दें
+                if (scrollContainer.scrollLeft <= 0) {
+                    scrollLeftBtn.style.opacity = '0.5';
+                    scrollLeftBtn.style.visibility = 'hidden';
+                } else {
+                    scrollLeftBtn.style.opacity = '1';
+                    scrollLeftBtn.style.visibility = 'visible';
+                }
+
+                // जब scroll position अंत में हो, तो right button को छुपा दें
+                if (scrollContainer.scrollLeft + scrollContainer.clientWidth >= scrollContainer.scrollWidth - 1) {
+                    scrollRightBtn.style.opacity = '0.5';
+                    scrollRightBtn.style.visibility = 'hidden';
+                } else {
+                    scrollRightBtn.style.opacity = '1';
+                    scrollRightBtn.style.visibility = 'visible';
+                }
+            };
+            
+            // Left arrow button पर click event listener
+            scrollLeftBtn.addEventListener('click', () => {
+                scrollContainer.scrollBy({
+                    left: -getScrollAmount(),
+                    behavior: 'smooth'
+                });
+            });
+
+            // Right arrow button पर click event listener
+            scrollRightBtn.addEventListener('click', () => {
+                scrollContainer.scrollBy({
+                    left: getScrollAmount(),
+                    behavior: 'smooth'
+                });
+            });
+
+            // Scroll event listener ताकि visibility को scroll होने पर update किया जा सके
+            scrollContainer.addEventListener('scroll', updateButtonVisibility);
+
+            // Window resize event listener ताकि visibility और scroll amount को update किया जा सके
+            window.addEventListener('resize', updateButtonVisibility);
+
+            // Initial load पर visibility को set करें
+            updateButtonVisibility();
+        });
+    </script>
+</body>
+</html>

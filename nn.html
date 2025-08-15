@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Header Clone</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* बेसिक रीसेट और ग्लोबल स्टाइल */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* छोटे स्क्रीन पर साइडबार के लिए एक निश्चित चौड़ाई */
+        .sidebar {
+            flex-shrink: 0; /* साइडबार को छोटा होने से रोकता है */
+            width: 250px;
+        }
+
+        /* प्रोडक्ट कार्ड को छोटा होने से रोकता है */
+        .product-card {
+            min-width: 150px;
+        }
+
+        /* स्क्रॉलबार को छिपाने के लिए, अगर जरूरत हो */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    
+    <!-- मुख्य हेडर (आपकी पिछली इमेज के अनुसार) -->
+    <header class="bg-[#131921] text-white p-4">
+        <div class="flex items-center justify-between space-x-4">
+            <!-- लेफ्ट सेक्शन -->
+            <div class="flex items-center space-x-4 flex-shrink-0">
+                <img src="https://www.amazon.in/static/img/amazon-logo.png" alt="Amazon Logo" class="h-8 md:h-10 cursor-pointer">
+                <div class="flex items-center text-sm sm:text-base space-x-1">
+                    <i class="fa-solid fa-location-dot text-lg"></i>
+                    <span>Deliver to Ashish</span>
+                </div>
+            </div>
+
+            <!-- मिडिल सर्च सेक्शन -->
+            <div class="flex-grow flex items-center bg-white rounded-md overflow-hidden">
+                <input type="text" placeholder="Search Amazon.in" class="flex-grow p-2 text-black text-xs sm:text-sm focus:outline-none">
+                <button class="bg-[#febd69] p-2">
+                    <i class="fa-solid fa-magnifying-glass text-black"></i>
+                </button>
+            </div>
+
+            <!-- राइट सेक्शन -->
+            <div class="flex items-center space-x-2 sm:space-x-4 flex-shrink-0">
+                <div class="flex flex-col text-xs sm:text-sm cursor-pointer">
+                    <span>Hello, Ashish</span>
+                    <span>Account & Lists <i class="fa-solid fa-caret-down"></i></span>
+                </div>
+                <div class="flex flex-col text-xs sm:text-sm cursor-pointer">
+                    <span>Returns</span>
+                    <span>& Orders</span>
+                </div>
+                <div class="flex items-center text-xs sm:text-sm cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping text-base sm:text-xl"></i>
+                    <span class="ml-1">Cart</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- सब-नेविगेशन (इमेज के अनुसार) -->
+    <nav class="bg-[#232f3e] text-white p-2">
+        <div class="flex items-center space-x-2 sm:space-x-4 overflow-x-auto hide-scrollbar">
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">
+                <i class="fa-solid fa-bars mr-1"></i>All
+            </a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Trending</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Coupons</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Lightning Deals</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Mobiles</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Electronics</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Black Diamond & computer accessories</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Large Appliances</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Home & Kitchen</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Furniture</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Grooming & Wellness</a>
+            <a href="#" class="sub-nav__link whitespace-nowrap p-1 hover:border hover:border-white rounded-md text-xs sm:text-sm">Books</a>
+        </div>
+    </nav>
+    
+    <!-- मुख्य सामग्री: साइडबार और प्रोडक्ट ग्रिड -->
+    <main class="flex p-4 bg-gray-100 min-h-screen overflow-x-auto">
+        <!-- साइडबार (लेफ्ट कॉलम) -->
+        <div class="sidebar bg-white p-4 rounded-lg shadow-md overflow-y-auto">
+            
+            <!-- डिपार्टमेंट सेक्शन -->
+            <div class="border-b pb-4 mb-4">
+                <h4 class="font-bold text-sm sm:text-base mb-2">Department</h4>
+                <ul class="text-xs sm:text-sm text-gray-700">
+                    <li class="my-1"><a href="#" class="hover:text-blue-600">All Departments</a></li>
+                    <li class="my-1"><a href="#" class="hover:text-blue-600">Amazon Devices & Accessories</a></li>
+                    <li class="my-1"><a href="#" class="hover:text-blue-600">Baby</a></li>
+                    <li class="my-1"><a href="#" class="hover:text-blue-600">Bags, Wallets and Luggage</a></li>
+                    <li class="my-1"><a href="#" class="hover:text-blue-600">Beauty</a></li>
+                </ul>
+                <a href="#" class="text-xs sm:text-sm text-blue-600 hover:underline mt-2 inline-block">See more</a>
+            </div>
+
+            <!-- ब्रांड्स सेक्शन -->
+            <div class="border-b pb-4 mb-4">
+                <h4 class="font-bold text-sm sm:text-base mb-2">Brands</h4>
+                <div class="text-xs sm:text-sm space-y-2 text-gray-700">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="brand-redmi" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                        <label for="brand-redmi" class="ml-2">Redmi</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="brand-iqoo" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                        <label for="brand-iqoo" class="ml-2">iQOO</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="brand-samsung" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                        <label for="brand-samsung" class="ml-2">Samsung</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="brand-oneplus" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                        <label for="brand-oneplus" class="ml-2">OnePlus</label>
+                    </div>
+                </div>
+                <a href="#" class="text-xs sm:text-sm text-blue-600 hover:underline mt-2 inline-block">See more</a>
+            </div>
+
+            <!-- कस्टमर रिव्यु सेक्शन -->
+            <div class="border-b pb-4 mb-4">
+                <h4 class="font-bold text-sm sm:text-base mb-2">Customer Reviews</h4>
+                <div class="text-xs sm:text-sm space-y-2">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-regular fa-star text-gray-300"></i>
+                        <span class="ml-2 text-gray-700">& and up</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-regular fa-star text-gray-300"></i>
+                        <i class="fa-regular fa-star text-gray-300"></i>
+                        <span class="ml-2 text-gray-700">& and up</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-regular fa-star text-gray-300"></i>
+                        <i class="fa-regular fa-star text-gray-300"></i>
+                        <i class="fa-regular fa-star text-gray-300"></i>
+                        <span class="ml-2 text-gray-700">& and up</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- मूल्य सेक्शन -->
+            <div class="border-b pb-4 mb-4">
+                <h4 class="font-bold text-sm sm:text-base mb-2">Price</h4>
+                <div class="text-xs sm:text-sm text-gray-700">
+                    <a href="#" class="hover:text-blue-600 block">₹0 - ₹4,50,000</a>
+                </div>
+            </div>
+
+            <!-- छूट सेक्शन -->
+            <div>
+                <h4 class="font-bold text-sm sm:text-base mb-2">Discount</h4>
+                <div class="text-xs sm:text-sm space-y-2 text-gray-700">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="discount-0-100" class="form-checkbox h-4 w-4 text-blue-600 rounded">
+                        <label for="discount-0-100" class="ml-2">0% - 100%</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- प्रोडक्ट ग्रिड (राइट कॉलम) -->
+        <div class="flex-grow">
+            <!-- ग्रिड कंटेनर जो छोटे स्क्रीन पर हॉरिजॉन्टल स्क्रोलिंग को सक्षम करता है -->
+            <div class="grid gap-4 grid-cols-5 min-w-[700px]">
+                
+                <!-- प्रोडक्ट कार्ड 1 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">27% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71u9sW1b3yL._AC_UY218_.jpg" alt="Redmi A4 5G" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">Redmi A4 5G (Sparkle Purple, 4GB RAM, 64GB Storage)</h5>
+                        <p class="text-[10px] sm:text-xs text-gray-600">+1 colour/patterns</p>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 2 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">13% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71vU3o5B0WL._AC_UY218_.jpg" alt="iQOO Neo 10" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">iQOO Neo 10 (Titanium Chrome, 8GB RAM, 256GB Storage)</h5>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 3 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">14% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71xY9W120EL._AC_UY218_.jpg" alt="iQOO Z10 5G" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">iQOO Z10 5G (Glacier Silver, 8GB RAM, 128GB Storage)</h5>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 4 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">23% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71o0qM2D1AL._AC_UY218_.jpg" alt="iQOO Z10x 5G" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">iQOO Z10x 5G (Ultramarine, 8GB RAM, 128GB Storage)</h5>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 5 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">16% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71s1jGfP9LL._AC_UY218_.jpg" alt="iQOO Z10R 5G" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">iQOO Z10R 5G (Aquamarine, 8GB RAM, 256GB Storage)</h5>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 6 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">41% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71C7a+n14fL._AC_UY218_.jpg" alt="Samsung Galaxy A55 5G" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">Samsung Galaxy A55 5G (Awesome Navy, 8GB RAM)</h5>
+                    </div>
+                </div>
+                
+                <!-- प्रोडक्ट कार्ड 7 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">20% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71gG1S1e57L._AC_UY218_.jpg" alt="OnePlus Nord CE4" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">OnePlus Nord CE4 (Celadon Marble, 8GB RAM, 128GB Storage)</h5>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 8 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">10% off</span>
+                        <img src="https://m.media-amazon.com/images/I/714f3iO9lUL._AC_UY218_.jpg" alt="Samsung Galaxy M55" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">Samsung Galaxy M55 5G (Denim Black, 8GB RAM, 128GB Storage)</h5>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 9 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">18% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71u-sE55FML._AC_UY218_.jpg" alt="Redmi 13C" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">Redmi 13C (Stardust Black, 6GB RAM, 128GB Storage)</h5>
+                    </div>
+                </div>
+
+                <!-- प्रोडक्ट कार्ड 10 -->
+                <div class="product-card bg-white p-4 rounded-lg shadow-md flex flex-col justify-between">
+                    <div class="relative">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded">27% off</span>
+                        <img src="https://m.media-amazon.com/images/I/71C7a+n14fL._AC_UY218_.jpg" alt="Samsung Galaxy A55 5G" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="mt-4 flex-grow">
+                        <p class="text-[10px] sm:text-xs text-red-600 font-semibold mb-1">Limited time deal</p>
+                        <h5 class="text-xs sm:text-sm font-semibold text-gray-800">Samsung Galaxy A55 5G (Awesome Navy, 8GB RAM)</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

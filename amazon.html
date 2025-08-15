@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Header Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__top">
+            <div class="header__left">
+                <img src="https://www.amazon.in/static/img/amazon-logo.png" alt="Amazon Logo" class="header__logo">
+                <div class="header__location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Deliver to Ashish</span>
+                </div>
+            </div>
+
+            <div class="header__search">
+                <input type="text" placeholder="Search Amazon.in" class="header__searchInput">
+                <button class="header__searchButton">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="header__right">
+                <div class="header__navItem">
+                    <span>Hello, Ashish</span>
+                    <span>Account & Lists <i class="fa-solid fa-caret-down"></i></span>
+                </div>
+                <div class="header__navItem">
+                    <span>Returns</span>
+                    <span>& Orders</span>
+                </div>
+                <div class="header__navItem header__cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Cart</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header__bottom">
+            <div class="header__bottomLeft">
+                <div class="header__navItem">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>All</span>
+                </div>
+            </div>
+            <div class="header__bottomRight">
+                <a href="#">Today's Deals</a>
+                <a href="#">Amazon Pay</a>
+                <a href="#">Fashion</a>
+                <a href="#">Best Sellers</a>
+                <a href="#">Electronics</a>
+                <a href="#">Prime</a>
+                </div>
+        </div>
+    </header>
+    <nav class="sub-nav">
+        <div class="sub-nav__links">
+            <a href="#" class="sub-nav__link">All Deals</a>
+            <a href="#" class="sub-nav__link">Today's Deals</a>
+            <a href="#" class="sub-nav__link">Mobiles</a>
+            <a href="#" class="sub-nav__link">Prime Customer Service</a>
+            <a href="#" class="sub-nav__link">Fashion</a>
+            <a href="#" class="sub-nav__link">New Releases</a>
+            <a href="#" class="sub-nav__link">Home & Kitchen</a>
+            <a href="#" class="sub-nav__link">Amazon Pay</a>
+            <a href="#" class="sub-nav__link">Computers</a>
+            <a href="#" class="sub-nav__link">Books</a>
+            </div>
+    </nav>
+
+    <main class="main-content">
+        <h2 class="main-content__heading">Today's Deals</h2>
+        <h3 class="main-content__subheading">Trending this season</h3>
+
+        <div class="card-container">
+            <div class="card">
+                <img src="https://m.media-amazon.com/images/I/41-lM43hO-L._AC_SY200_.jpg" alt="Independence Store" class="card__image">
+                <div class="card__content">
+                    <p class="card__text">Independence Store</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://m.media-amazon.com/images/I/41-lM43hO-L._AC_SY200_.jpg" alt="Rakshabandhan Store" class="card__image">
+                <div class="card__content">
+                    <p class="card__text">Rakshabandhan Store</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div class="horizontal-menu-container">
+  <button class="arrow-btn left-arrow">&lt;</button>
+  <nav class="horizontal-menu">
+    <div class="menu-links">
+      <a href="#" class="menu-link">Trending</a>
+      <a href="#" class="menu-link">Coupons</a>
+      <a href="#" class="menu-link">Lightning Deals</a>
+      <a href="#" class="menu-link">Mobiles</a>
+      <a href="#" class="menu-link">Electronics</a>
+      <a href="#" class="menu-link">Black diamond & computer accessories</a>
+      <a href="#" class="menu-link">Large Appliances</a>
+      <a href="#" class="menu-link">Home & Kitchen</a>
+      <a href="#" class="menu-link">Furniture</a>
+      <a href="#" class="menu-link">Grooming & personal care</a>
+    </div>
+  </nav>
+  <button class="arrow-btn right-arrow">&gt;</button>
+</div>
+
+ <script>
+        const menu = document.querySelector('.horizontal-menu');
+        const leftBtn = document.querySelector('.left-btn');
+        const rightBtn = document.querySelector('.right-btn');
+        
+        leftBtn.addEventListener('click', () => {
+            menu.scrollBy({ left: -200, behavior: 'smooth' });
+        });
+        
+        rightBtn.addEventListener('click', () => {
+            menu.scrollBy({ left: 200, behavior: 'smooth' });
+        });
+
+       document.addEventListener('DOMContentLoaded', () => {
+  const leftArrow = document.querySelector('.left-arrow');
+  const rightArrow = document.querySelector('.right-arrow');
+  const menu = document.querySelector('.horizontal-menu');
+
+  // Add event listener for the right arrow button
+  rightArrow.addEventListener('click', () => {
+    // Scrolls the menu to the right by 200 pixels
+    menu.scrollBy({
+      left: 200,
+      behavior: 'smooth'
+    });
+  });
+
+  // Add event listener for the left arrow button
+  leftArrow.addEventListener('click', () => {
+    // Scrolls the menu to the left by 200 pixels
+    menu.scrollBy({
+      left: -200,
+      behavior: 'smooth'
+    });
+  });
+});
+    </script>
+
+</body>
+</html>

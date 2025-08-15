@@ -1,0 +1,345 @@
+/* Basic Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 1.2vw; /* Font size ko viewport width ke hisaab se set kiya */
+}
+
+/* --- Main Header Section --- */
+.header {
+    background-color: #131921;
+    color: white;
+}
+
+/* --- Top Header Section --- */
+.header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1vw 2vw; /* Padding bhi viewport ke hisaab se */
+}
+
+/* Left Section */
+.header__left {
+    display: flex;
+    align-items: center;
+}
+
+.header__logo {
+    width: 8vw; /* Logo ki width bhi viewport ke hisaab se */
+    min-width: 70px; /* Logo ka size ek limit se kam nahi hoga */
+    margin-right: 1.5vw;
+    cursor: pointer;
+}
+
+.header__location {
+    display: flex;
+    align-items: center;
+    font-size: 1vw; /* Font size viewport se link kiya */
+}
+
+.header__location i {
+    margin-right: 0.5vw;
+}
+
+/* Middle Search Section */
+.header__search {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    margin: 0 1vw;
+}
+
+.header__searchInput {
+    width: 100%;
+    padding: 0.8vw 1vw;
+    border: none;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    outline: none;
+    font-size: 1.2vw; /* Input text ka size */
+}
+
+.header__searchButton {
+    background-color: #febd69;
+    border: none;
+    padding: 0.8vw 1.2vw;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    cursor: pointer;
+}
+
+/* Right Navigation Section */
+.header__right {
+    display: flex;
+    align-items: center;
+    gap: 1.5vw; /* Gap bhi viewport se */
+    white-space: nowrap; /* Elements ko ek hi line mein rakhega */
+}
+
+.header__navItem {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9vw;
+    cursor: pointer;
+}
+
+.header__navItem span:first-child {
+    font-size: 0.7vw;
+}
+
+.header__cart {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 0.5vw;
+    font-size: 1.2vw;
+    font-weight: bold;
+}
+
+.header__cart i {
+    font-size: 1.5vw;
+}
+
+/* --- Bottom Header Section --- */
+.header__bottom {
+    background-color: #232f3e;
+    display: flex;
+    align-items: center;
+    padding: 0.8vw 2vw;
+}
+
+.header__bottomLeft {
+    display: flex;
+    align-items: center;
+    margin-right: 1.5vw;
+}
+
+.header__bottomLeft .header__navItem {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5vw;
+    font-size: 1.2vw;
+}
+
+.header__bottomRight {
+    display: flex;
+    gap: 1.5vw;
+    white-space: nowrap; /* Links ko ek hi line mein rakhega */
+}
+
+.header__bottomRight a {
+    color: white;
+    text-decoration: none;
+    font-size: 1vw;
+}
+
+
+/* --- Media Queries (for very small screens, where vw units alone are not enough) --- */
+@media (max-width: 480px) {
+    /* 480px se kam screens ke liye kuch emergency adjustments */
+    
+    .header__location span, .header__bottomLeft span {
+        display: none; /* Text ko chupa de agar screen bohot choti ho */
+    }
+    
+    .header__bottomRight a {
+        font-size: 1.8vw;
+    }
+}
+/* --- Middle Search Section --- */
+.header__search {
+    flex-grow: 1; /* Searchbar ko available space lene dega */
+    display: flex;
+    align-items: center; /* Vertically center karega */
+    margin: 0 1vw;
+    white-space: nowrap; /* Elements ko ek hi line mein rakhega */
+}
+
+.header__searchInput {
+    width: 100%;
+    padding: 0.8vw 1vw; /* Padding viewport ke hisaab se adjust hoga */
+    border: none;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    outline: none;
+    font-size: 1.2vw; /* Text ka size viewport ke hisaab se set kiya */
+    min-font-size: 10px; /* Text ka size ek limit se kam nahi hoga */
+}
+
+.header__searchButton {
+    background-color: #febd69;
+    border: none;
+    padding: 0.8vw 1.2vw;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2vw; /* Icon ka size */
+}
+
+.header__searchButton i {
+    color: #131921;
+}
+
+/* --- Media Query for very small screens --- */
+@media (max-width: 480px) {
+    .header__searchInput {
+        font-size: 10px; /* Bahut chote screens ke liye ek fixed font size */
+        padding: 6px 8px;
+    }
+    
+    .header__searchButton {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+}
+/* Basic Reset */
+/* --- Sub-Navigation Bar --- */
+/* --- Sub-Navigation Bar --- */
+/* --- Sub-Navigation Bar --- */
+.sub-nav {
+    background-color: white; /* Background ko white kiya */
+    padding: 0.8vw 1.5vw;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    /* Scroll karne par bhi scrollbar nahi dikhegi */
+    overflow-x: auto;
+    
+    /* For Webkit browsers (Chrome, Safari) */
+    scrollbar-width: none;
+    -ms-overflow-style: none; /* For Internet Explorer and Edge */
+}
+
+/* Scrollbar ko chupaane ke liye Webkit-specific pseudo-element */
+.sub-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.sub-nav__links {
+    display: flex;
+    white-space: nowrap; /* Links ko ek hi line main rakhega */
+}
+
+.sub-nav__link {
+    color: black;
+    text-decoration: none;
+    font-size: 14px; /* Default font size */
+    font-weight: 500;
+    padding: 0.5vw 1vw; /* Padding bhi responsive */
+    flex-shrink: 0; /* Links ko shrink hone se rokega */
+}
+
+/* --- Media Queries --- */
+@media (max-width: 1024px) {
+    .sub-nav__link {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sub-nav__link {
+        font-size: 10px;
+    }
+}
+/* --- Main Content and Headings --- */
+/* --- Main Content and Headings --- */
+.main-content {
+    padding: 20px;
+}
+
+.main-content__heading {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 5px;
+    text-align: left; /* Heading ko left align karega */
+}
+
+.main-content__subheading {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0f1111;
+    text-align: left; /* Subheading ko left align karega */
+}
+
+/* --- Cards Section --- */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Cards ke beech ka gap kam kiya */
+    padding: 0 10px; /* Container ko padding diya */
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px; /* Padding kam kiya */
+    flex: 0 0 150px; /* Cards ko ek fixed width diya */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.card__image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.card__text {
+    font-size: 12px; /* Text size chota kiya */
+    color: #0f1111;
+    margin-top: 5px;
+}
+
+
+/* --- Responsive Media Query --- */
+@media (max-width: 768px) {
+    .card-container {
+        overflow-x: auto; /* Horizontal scrolling enable kiya */
+        white-space: nowrap; /* Cards ko ek hi line mein rakhega */
+        justify-content: flex-start; /* Cards ko left side se align karega */
+    }
+
+    .card {
+        flex: 0 0 130px; /* Small screen ke liye cards ka size kam kiya */
+        margin-right: 10px; /* Cards ke beech space add kiya */
+    }
+    
+    .card-container::-webkit-scrollbar {
+        display: none; /* Scrollbar ko chupa diya */
+    }
+}
+/* Basic Reset */
+
+
+/* --- Scroll Buttons --- */
+.scroll-btn {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.left-btn {
+    left: 10px;
+}
+
+.right-btn {
+    right: 10px;
+}
+
+.scroll-btn i {
+    font-size: 12px;
+}
